@@ -1,0 +1,40 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SMKN 1 Kertosono</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <img src="logo-grad-school.png" alt="Logo SMKN 1 Kertosono">
+        <h2>SMKN 1 Kertosono</h2>
+        <p>Silahkan login untuk melanjutkan</p>
+        <form onsubmit="login(event)">
+            <input type="text" id="username" placeholder="username" required>
+            <input type="password" id="password" placeholder="password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p id="pesan"></p>
+    </div>
+    <script>
+        function login(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const loginBenar = username === "admin" && password === "123";
+
+            if (!loginBenar) {
+                document.getElementById("pesan").textContent =
+                    "Username atau password salah!";
+                return;
+            }
+
+            sessionStorage.setItem("login", "true");
+            window.location.replace("index.html");
+        }
+    </script>
+</body>
+</html>
